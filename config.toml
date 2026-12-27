@@ -168,6 +168,7 @@ social_media_card = "img/main.webp"
 menu = [
     { name = "archive", url = "archive/" },
     { name = "blog", url = "blog/" },
+    { name = "projects", url = "projects/" },
 ]
 
 # The RSS icon will be shown if (1) it's enabled and (2) the following variable is set to true.

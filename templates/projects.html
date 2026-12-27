@@ -1,0 +1,43 @@
+{#- Projects section (content/projects/_index.md): same layout as the theme's info-page.html,
+    plus an ItemList JSON-LD built from section.extra.projects. A section rather than a page
+    because the root section is sorted by date and would ignore an undated page. -#}
+{% extends "base.html" %}
+
+{%- block main_content %}
+
+{{ macros_page_header::page_header(title=section.title) }}
+
+<div id="page-content">
+    <main>
+        {{ section.content | safe }}
+    </main>
+</div>
+
+{%- if section.extra.projects %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": {{ section.title | json_encode | safe }},
+    "url": {{ section.permalink | json_encode | safe }},
+    "numberOfItems": {{ section.extra.projects | length }},
+    "itemListElement": [
+        {%- for project in section.extra.projects %}
+        {
+            "@type": "ListItem",
+            "position": {{ loop.index }},
+            "item": {
+                "@type": {{ project.type | default(value="WebSite") | json_encode | safe }},
+                "name": {{ project.name | json_encode | safe }},
+                "url": {{ project.url | json_encode | safe }},
+                "description": {{ project.description | json_encode | safe }},
+                "author": {"@type": "Person", "name": {{ config.author | json_encode | safe }}}
+            }
+        }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+    ]
+}
+</script>
+{%- endif %}
+
+{%- endblock main_content %}
