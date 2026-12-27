@@ -1,5 +1,5 @@
 +++
-title = "Side projects by Szabolcs Fazekas"
+title = "Side projects by Szabolcs"
 description = "What I build on the side: a Linux distro finder, a native macOS mail client, free printable coloring pages and a Hungarian phrasebook."
 template = "projects.html"
 
