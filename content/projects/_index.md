@@ -13,7 +13,7 @@ projects = [
 ]
 +++
 
-Things I build in the evenings and on weekends. All small, all made by one person, all works in progress.
+Things I build in the evenings and on weekends. All small, all made by one person.
 
 ## linuxdownload.org
 
